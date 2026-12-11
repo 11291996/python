@@ -1,5 +1,9 @@
 #python by Guidio Van Rossum
 #interpreting language
+# is used for comments
+"""
+This is for a multi-line comment.
+"""
 
 #Values and data types
 x = None
@@ -267,11 +271,12 @@ L = len(word) #shows the number of characters in the string
 #Methods
 x.find(str) #determines str is in x or not 
 x.count(str) #counts how many times does str repeats in x 
-x.lower()
-x.upper()
+x.lower() #makes every letter lowercase
+x.upper() #makes every letter uppercase
 x.capitalize() #first letter becomes uppercase
 x.title() #make the string a title
 x.split(str) #deletes str in x and splits x 
+x.partition(str) #splits x only at the first str into 3: (before, str, after)
 x.replace(old, new) #relaces old characters in the string to new 
 x.startswith(str) #determines whether x begins with str
 x.endswith(str) #vice a versa 
@@ -974,6 +979,8 @@ NameError #non existing variable
 ZeroDivisionError #number divided with zero 
 ValueError #wrong data type, ex: float('abc)
 FileNotFoundError #file in os does not exist
+IsADirectoryError #the path is a folder, not a file
+UnicodeDecodeError #bytes cannot be read as text in the encoding, ex: b'\xff'.decode('utf-8')
 #there is class of exception defined in python 
 BaseException #SystemExit, Exception, and KeyboardInterrupt exception classes are under BaseException 
 #a class of exception can be made by python users
@@ -981,9 +988,9 @@ BaseException #SystemExit, Exception, and KeyboardInterrupt exception classes ar
 try: 
     while True:
         value = input('Insert A, B, or C: ')
-    if len(value) == 1, and value not in 'ABC':
-        raise ValueError('Wrong Value. Exiting')
-    print('Chosen option:', value)
+        if len(value) == 1 and value not in 'ABC':
+            raise ValueError('Wrong Value. Exiting')
+        print('Chosen option:', value)
 except ValueError as e: #for this error, creating an object
     print(e) #report error through saved object
 #'assert' will raise assert error when condition is false
